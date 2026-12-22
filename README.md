@@ -1,9 +1,9 @@
-![build-test](https://github.com/benday-inc/edit-dbconnstr-in-appsettings/workflows/build-test/badge.svg)
+[![build-test](https://github.com/benday-inc/edit-dbconnstr-in-appsettings/actions/workflows/test.yml/badge.svg)](https://github.com/benday-inc/edit-dbconnstr-in-appsettings/actions/workflows/test.yml)
 
-# Edit a .net core connection string in appsettings.json
+# Edit a .NET connection string in appsettings.json
 
 Written by Benjamin Day  
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer  
+Pluralsight Author | Microsoft MVP  
 https://www.benday.com  
 https://www.honestcheetah.com  
 info@benday.com  
@@ -28,9 +28,9 @@ To edit a connection string inside of an appsettings.json file:
 - name: edit connection string
   uses: benday-inc/edit-dbconnstr-in-appsettings@v2
   with:
-    pathtosettingsfile: '${{ github.workspace }}/Benday.Demo123/src/Benday.Demo123.WebUi/appsettings.json'
+    pathToSettingsFile: '${{ github.workspace }}/Benday.Demo123/src/Benday.Demo123.WebUi/appsettings.json'
     name: "default"
-    connectionstring: "Server=(local); Database=demo123; Trusted_Connection=True;"
+    connectionString: "Server=(local); Database=demo123; Trusted_Connection=True;"
 ```
 
 ----
@@ -40,9 +40,16 @@ To edit a connection string inside of an appsettings.json file:
 - None
 
 ### Inputs
-- `pathtosettingsfile` - Path to the appsettings.json file
+- `pathToSettingsFile` - Path to the appsettings.json file (default: `appsettings.json`)
 - `name` - Name of the connection string
-- `connectionstring` - Value for the connection string
+- `connectionString` - Value for the connection string
 
 ### Outputs
 - None
+
+## Other GitHub Actions from Benjamin Day Consulting
+
+- [deploy-ef-core-migration](https://github.com/benday-inc/deploy-ef-core-migration): deploy EF Core migrations from compiled DLLs
+- [set-property-value-in-appsettings](https://github.com/benday-inc/set-property-value-in-appsettings): set a property value in a JSON file
+- [download-latest-artifact](https://github.com/benday-inc/download-latest-artifact): download the latest artifact from another workflow
+- [download-artifact](https://github.com/benday-inc/download-artifact): download an artifact from a specific workflow run
